@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap");
+@import "tailwindcss";
+
+@theme {
+  /* Paper-and-ink palette: warm journal background, near-black ink,
+     ink-blue for action, sage for tags/meta, rust for destructive states */
+  --color-paper: #faf7f0;
+  --color-paper-dim: #f1ecdf;
+  --color-ink: #1c1b19;
+  --color-ink-soft: #57534a;
+  --color-ink-faint: #8a8478;
+  --color-rule: #e3dccb;
+
+  --color-accent: #2b4c7e;
+  --color-accent-hover: #1f3a63;
+  --color-accent-soft: #dde6f2;
+
+  --color-sage: #6f7d5f;
+  --color-sage-soft: #e6ebde;
+
+  --color-rust: #b5562c;
+  --color-rust-hover: #9a4623;
+  --color-rust-soft: #f4e3da;
+
+  --font-display: "Source Serif 4", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    color-scheme: light;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Visible keyboard focus everywhere, no exceptions */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Journal-entry signature: thin ink rule on the left edge of cards,
+     like a margin in a notebook */
+  .entry-rule {
+    border-left: 3px solid var(--color-rule);
+    transition: border-color 150ms ease;
+  }
+  .entry-rule:hover {
+    border-left-color: var(--color-accent);
+  }
+}
